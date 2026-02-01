@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6a11cb;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forgot-password {
+            color: #6a11cb;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #e1e5ee;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .caps-warning {
+            display: none;
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 5px;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .real-time-feedback {
+            font-size: 13px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your account</p>
+        </div>
+        
+        <div class="form-container">
+            <div class="input-group">
+                <input type="text" id="email" placeholder="Email or username" autocomplete="off">
+                <i class="fas fa-user"></i>
+                <div class="real-time-feedback" id="email-feedback"></div>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" autocomplete="off">
+                <i class="fas fa-lock"></i>
+                <span class="password-toggle" id="password-toggle">
+                    <i class="fas fa-eye"></i>
+                </span>
+                <div class="real-time-feedback">
+                    <span class="caps-warning" id="caps-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Caps Lock is on
+                    </span>
+                </div>
+            </div>
+            
+            <div class="remember-forgot">
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+            
+            <button class="btn" id="login-btn">Log In</button>
+        </div>
+        
+        <div class="footer">
+            Don't have an account? <a href="/signup">Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('password-toggle');
+            const capsWarning = document.getElementById('caps-warning');
+            const loginBtn = document.getElementById('login-btn');
+            const emailFeedback = document.getElementById('email-feedback');
+            
+            // Password visibility toggle
+            passwordToggle.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+            
+            // Caps lock detection
+            passwordInput.addEventListener('keyup', function(e) {
+                if (e.getModifierState('CapsLock')) {
+                    capsWarning.style.display = 'flex';
+                } else {
+                    capsWarning.style.display = 'none';
+                }
+            });
+            
+            // Real-time email validation
+            emailInput.addEventListener('input', function() {
+                const email = this.value;
+                
+                if (email.length === 0) {
+                    emailFeedback.textContent = '';
+                    emailFeedback.style.color = '';
+                    return;
+                }
+                
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailPattern.test(email)) {
+                    emailFeedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email address';
+                    emailFeedback.style.color = '#ff6b6b';
+                } else {
+                    emailFeedback.innerHTML = '<i class="fas fa-check-circle"></i> Email format is valid';
+                    emailFeedback.style.color = '#56ab2f';
+                }
+            });
+            
+            // Form submission with animation
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                if (emailInput.value.length === 0) {
+                    emailInput.classList.add('shake');
+                    emailFeedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Email is required';
+                    emailFeedback.style.color = '#ff6b6b';
+                    
+                    setTimeout(() => {
+                        emailInput.classList.remove('shake');
+                    }, 600);
+                    return;
+                }
+                
+                if (passwordInput.value.length === 0) {
+                    passwordInput.classList.add('shake');
+                    setTimeout(() => {
+                        passwordInput.classList.remove('shake');
+                    }, 600);
+                    return;
+                }
+                
+                // Show loading state
+                loginBtn.classList.add('btn-loading');
+                loginBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    loginBtn.classList.remove('btn-loading');
+                    loginBtn.disabled = false;
+                    
+                    // Show success message
+                    loginBtn.textContent = 'Login Successful!';
+                    loginBtn.style.background = '#56ab2f';
+                    
+                    // Redirect after showing success message
+                    setTimeout(() => {
+                        window.location.href = "/dashboard";
+                    }, 1000);
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

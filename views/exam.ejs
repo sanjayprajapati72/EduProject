@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination Test Series</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/exam.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+        <h1>Modern Exam Series</h1>
+        <p class="subtitle">Test your knowledge with our interactive exam system</p>
+    </header>
+
+    <!-- Camera Warning -->
+    <div class="camera-warning" id="camera-warning">
+        <div class="camera-warning-icon">📷</div>
+        <div class="camera-warning-text">Camera Access Required</div>
+        <div class="camera-warning-details">Camera monitoring is required for exam integrity. Please allow camera access to continue.</div>
+    </div>
+
+    <div class="exam-container">
+        <div class="question-section">
+            <div class="question-header">
+                <div class="question-number">Question <span id="current-question">1</span> of <span id="total-questions">10</span></div>
+                <div class="marks">Marks: 1</div>
+            </div>
+            
+            <div class="question-text" id="question-text">
+                What is the capital of France?
+            </div>
+            
+            <div class="options" id="options-container">
+                <!-- Options will be populated by JavaScript -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-outline" id="prev-btn">
+                    <span>← Previous</span>
+                </button>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" id="mark-review">Mark for Review</button>
+                    <button class="btn btn-primary" id="next-btn">
+                        <span>Next →</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="security-indicator">
+                <span>Security Status:</span>
+                <span class="security-status security-active" id="security-status">Active</span>
+            </div>
+            
+            <div class="timer">
+                <div class="timer-text">Time Remaining: <span id="time">30:00</span></div>
+            </div>
+            
+            <div class="progress-section">
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Progress</span>
+                    <span id="progress-text">1/10</span>
+                </div>
+                
+                <!-- Progress indicators for each question -->
+                <div class="progress-indicators" id="progress-indicators">
+                    <!-- Progress indicators will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="question-list" id="question-list">
+                <!-- Question numbers will be populated by JavaScript -->
+            </div>
+            
+            <button class="btn btn-primary" id="submit-btn" style="width: 100%;">Submit Exam</button>
+        </div>
+    </div>
+    
+    <div class="result-section" id="result-section">
+        <div class="result-icon">📝</div>
+        <div class="score" id="score">8/10</div>
+        <div class="result-text" id="result-text">Great job! You passed the exam.</div>
+        
+        <div class="review-answers" id="review-answers">
+            <!-- Review answers will be populated by JavaScript -->
+        </div>
+        
+        <div class="certificate-actions">
+            <button class="btn btn-primary" id="generate-certificate-btn">Generate Certificate</button>
+            <button class="btn btn-outline" id="restart-btn">Restart Exam</button>
+        </div>
+    </div>
+    
+    <!-- Certificate Section -->
+    <div class="certificate-section" id="certificate-section">
+        <div class="certificate-container">
+            <div class="certificate-border">
+                <div class="certificate-header">
+                    <h2 class="certificate-title">Certificate of Achievement</h2>
+                    <p class="certificate-subtitle">This certifies that</p>
+                </div>
+                
+                <div class="certificate-body">
+                    <p class="certificate-text">has successfully completed the</p>
+                    <div class="certificate-name" id="certificate-name">Student Name</div>
+                    <p class="certificate-text">General Knowledge Examination</p>
+                    <p class="certificate-score" id="certificate-score">with a score of 8/10</p>
+                    <p class="certificate-text">demonstrating proficiency in the subject matter</p>
+                </div>
+                
+                <div class="certificate-date" id="certificate-date">Issued on: October 29, 2023</div>
+                
+                <div class="certificate-footer">
+                    <div class="certificate-signature">
+                        <div class="signature-line"></div>
+                        <p>Exam Coordinator</p>
+                    </div>
+                    <div class="certificate-signature">
+                        <div class="signature-line"></div>
+                        <p>Director of Education</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="certificate-actions" style="margin-top: 25px;">
+            <button class="btn btn-primary" id="download-certificate-btn">Download Certificate</button>
+            <button class="btn btn-outline" id="back-to-results-btn">Back to Results</button>
+        </div>
+    </div>
+</div>
+
+<!-- Name Input Modal -->
+<div class="modal" id="name-modal">
+    <div class="modal-content">
+        <h3 class="modal-title">Enter Your Name for Certificate</h3>
+        <div class="form-group">
+            <label class="form-label" for="student-name">Full Name</label>
+            <input type="text" class="form-input" id="student-name" placeholder="Enter your full name">
+        </div>
+        <div class="certificate-actions">
+            <button class="btn btn-primary" id="generate-certificate-final-btn">Generate Certificate</button>
+            <button class="btn btn-outline" id="cancel-certificate-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Fullscreen Warning -->
+<div class="fullscreen-warning" id="fullscreen-warning">
+    <div class="fullscreen-icon">🖥️</div>
+    <div class="fullscreen-title">Full Screen Required</div>
+    <div class="fullscreen-text">This exam must be taken in full screen mode to ensure exam integrity. Please return to full screen to continue.</div>
+    <button class="btn btn-primary" id="enter-fullscreen-btn">Enter Full Screen</button>
+</div>
+
+<!-- Tab Switch Warning -->
+<div class="tab-warning" id="tab-warning">
+    <div class="tab-icon">🔍</div>
+    <div class="tab-title">Tab Switch Detected</div>
+    <div class="tab-text">Switching tabs during the exam is not permitted. This incident has been recorded. Multiple violations may result in exam termination.</div>
+    <button class="btn btn-primary" id="continue-exam-btn">Continue Exam</button>
+</div>
+
+<script>
+    // Sample exam data
+    const examData = [
+        {
+            id: 1,
+            question: "What is the capital of France?",
+            options: ["London", "Berlin", "Paris", "Madrid"],
+            correctAnswer: 2
+        },
+        {
+            id: 2,
+            question: "Which planet is known as the Red Planet?",
+            options: ["Venus", "Mars", "Jupiter", "Saturn"],
+            correctAnswer: 1
+        },
+        {
+            id: 3,
+            question: "What is the largest mammal in the world?",
+            options: ["Elephant", "Blue Whale", "Giraffe", "Polar Bear"],
+            correctAnswer: 1
+        },
+        {
+            id: 4,
+            question: "Who wrote 'Romeo and Juliet'?",
+            options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+            correctAnswer: 1
+        },
+        {
+            id: 5,
+            question: "What is the chemical symbol for gold?",
+            options: ["Go", "Gd", "Au", "Ag"],
+            correctAnswer: 2
+        },
+        {
+            id: 6,
+            question: "Which country is known as the Land of the Rising Sun?",
+            options: ["China", "South Korea", "Japan", "Thailand"],
+            correctAnswer: 2
+        },
+        {
+            id: 7,
+            question: "What is the hardest natural substance on Earth?",
+            options: ["Gold", "Iron", "Diamond", "Platinum"],
+            correctAnswer: 2
+        },
+        {
+            id: 8,
+            question: "Which organ pumps blood throughout the body?",
+            options: ["Liver", "Heart", "Lungs", "Brain"],
+            correctAnswer: 1
+        },
+        {
+            id: 9,
+            question: "What is the largest ocean on Earth?",
+            options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+            correctAnswer: 3
+        },
+        {
+            id: 10,
+            question: "Who painted the Mona Lisa?",
+            options: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+            correctAnswer: 2
+        }
+    ];
+
+    // Initialize variables
+    let currentQuestionIndex = 0;
+    let userAnswers = Array(examData.length).fill(null);
+    let markedForReview = Array(examData.length).fill(false);
+    let timeLeft = 30 * 60; // 30 minutes in seconds
+    let timerInterval;
+    let finalScore = 0;
+    let studentName = "";
+    let tabSwitchCount = 0;
+    let isFullScreen = false;
+    let cameraStream = null;
+    let cameraPreview = null;
+
+    // DOM elements
+    const currentQuestionElement = document.getElementById('current-question');
+    const totalQuestionsElement = document.getElementById('total-questions');
+    const questionTextElement = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const markReviewBtn = document.getElementById('mark-review');
+    const submitBtn = document.getElementById('submit-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const questionList = document.getElementById('question-list');
+    const progressIndicators = document.getElementById('progress-indicators');
+    const timeElement = document.getElementById('time');
+    const resultSection = document.getElementById('result-section');
+    const scoreElement = document.getElementById('score');
+    const resultTextElement = document.getElementById('result-text');
+    const reviewAnswersElement = document.getElementById('review-answers');
+    const restartBtn = document.getElementById('restart-btn');
+    const generateCertificateBtn = document.getElementById('generate-certificate-btn');
+    const certificateSection = document.getElementById('certificate-section');
+    const certificateName = document.getElementById('certificate-name');
+    const certificateScore = document.getElementById('certificate-score');
+    const certificateDate = document.getElementById('certificate-date');
+    const downloadCertificateBtn = document.getElementById('download-certificate-btn');
+    const backToResultsBtn = document.getElementById('back-to-results-btn');
+    const nameModal = document.getElementById('name-modal');
+    const studentNameInput = document.getElementById('student-name');
+    const generateCertificateFinalBtn = document.getElementById('generate-certificate-final-btn');
+    const cancelCertificateBtn = document.getElementById('cancel-certificate-btn');
+    const cameraWarning = document.getElementById('camera-warning');
+    const securityStatus = document.getElementById('security-status');
+    const fullscreenWarning = document.getElementById('fullscreen-warning');
+    const enterFullscreenBtn = document.getElementById('enter-fullscreen-btn');
+    const tabWarning = document.getElementById('tab-warning');
+    const continueExamBtn = document.getElementById('continue-exam-btn');
+
+    // Initialize the exam
+    function initExam() {
+        totalQuestionsElement.textContent = examData.length;
+        updateProgress();
+        renderQuestionList();
+        renderProgressIndicators();
+        loadQuestion(currentQuestionIndex);
+        startTimer();
+        
+        // Initialize security features
+        initSecurityFeatures();
+        
+        // Event listeners
+        prevBtn.addEventListener('click', goToPreviousQuestion);
+        nextBtn.addEventListener('click', goToNextQuestion);
+        markReviewBtn.addEventListener('click', toggleMarkForReview);
+        submitBtn.addEventListener('click', showConfirmation);
+        restartBtn.addEventListener('click', restartExam);
+        generateCertificateBtn.addEventListener('click', showNameModal);
+        downloadCertificateBtn.addEventListener('click', downloadCertificate);
+        backToResultsBtn.addEventListener('click', backToResults);
+        generateCertificateFinalBtn.addEventListener('click', generateCertificate);
+        cancelCertificateBtn.addEventListener('click', closeNameModal);
+        enterFullscreenBtn.addEventListener('click', requestFullscreen);
+        continueExamBtn.addEventListener('click', closeTabWarning);
+    }
+
+    // Initialize security features
+    function initSecurityFeatures() {
+        // Request fullscreen
+        requestFullscreen();
+        
+        // Start camera monitoring
+        startCameraMonitoring();
+        
+        // Add visibility change listener for tab switching
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        
+        // Add fullscreen change listener
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+        document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+        
+        // Add blur listener for window focus loss
+        window.addEventListener('blur', handleWindowBlur);
+        
+        // Add context menu prevention
+        document.addEventListener('contextmenu', preventContextMenu);
+        
+        // Add keydown prevention for certain keys
+        document.addEventListener('keydown', preventKeyActions);
+    }
+
+    // Start camera monitoring
+    async function startCameraMonitoring() {
+        try {
+            // Request camera access
+            cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                video: { 
+                    width: { ideal: 640 },
+                    height: { ideal: 480 }
+                },
+                audio: false 
+            });
+            
+            // Create circular camera preview
+            createCameraPreview(cameraStream);
+            
+            // Hide camera warning
+            hideCameraWarning();
+            
+        } catch (error) {
+            console.error('Error accessing camera:', error);
+            showCameraWarning();
+            securityStatus.textContent = "Compromised";
+            securityStatus.className = "security-status security-inactive";
+        }
+    }
+
+    // Create circular camera preview
+    function createCameraPreview(stream) {
+        // Remove existing preview if any
+        if (cameraPreview) {
+            cameraPreview.remove();
+        }
+        
+        // Create camera preview container
+        cameraPreview = document.createElement('div');
+        cameraPreview.className = 'camera-preview';
+        
+        // Create video element
+        const video = document.createElement('video');
+        video.srcObject = stream;
+        video.autoplay = true;
+        video.muted = true;
+        
+        // Create camera controls
+        const controls = document.createElement('div');
+        controls.className = 'camera-controls';
+        
+        const toggleBtn = document.createElement('button');
+        toggleBtn.innerHTML = '🔴';
+        toggleBtn.title = 'Toggle Camera';
+        toggleBtn.addEventListener('click', toggleCamera);
+        
+        const closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '✕';
+        closeBtn.title = 'Close Preview';
+        closeBtn.addEventListener('click', closeCameraPreview);
+        
+        controls.appendChild(toggleBtn);
+        controls.appendChild(closeBtn);
+        
+        // Assemble preview
+        cameraPreview.appendChild(video);
+        cameraPreview.appendChild(controls);
+        document.body.appendChild(cameraPreview);
+        
+        // Make preview draggable
+        makeDraggable(cameraPreview);
+    }
+
+    // Make element draggable
+    function makeDraggable(element) {
+        let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        
+        element.onmousedown = dragMouseDown;
+        element.ontouchstart = dragTouchStart;
+        
+        function dragMouseDown(e) {
+            e = e || window.event;
+            e.preventDefault();
+            // Get the mouse cursor position at startup
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            // Call a function whenever the cursor moves
+            document.onmousemove = elementDrag;
+        }
+        
+        function dragTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            document.ontouchend = closeDragElement;
+            document.ontouchmove = elementTouchDrag;
+        }
+        
+        function elementDrag(e) {
+            e = e || window.event;
+            e.preventDefault();
+            // Calculate the new cursor position
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            // Set the element's new position
+            element.style.top = (element.offsetTop - pos2) + "px";
+            element.style.left = (element.offsetLeft - pos1) + "px";
+        }
+        
+        function elementTouchDrag(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            pos1 = pos3 - touch.clientX;
+            pos2 = pos4 - touch.clientY;
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            element.style.top = (element.offsetTop - pos2) + "px";
+            element.style.left = (element.offsetLeft - pos1) + "px";
+        }
+        
+        function closeDragElement() {
+            // Stop moving when mouse button is released
+            document.onmouseup = null;
+            document.onmousemove = null;
+            document.ontouchend = null;
+            document.ontouchmove = null;
+        }
+    }
+
+    // Toggle camera on/off
+    function toggleCamera() {
+        if (cameraStream) {
+            const tracks = cameraStream.getTracks();
+            tracks.forEach(track => {
+                track.enabled = !track.enabled;
+            });
+            
+            const toggleBtn = cameraPreview.querySelector('.camera-controls button');
+            toggleBtn.innerHTML = toggleBtn.innerHTML === '🔴' ? '🟢' : '🔴';
+        }
+    }
+
+    // Close camera preview
+    function closeCameraPreview() {
+        if (cameraPreview) {
+            cameraPreview.remove();
+            cameraPreview = null;
+        }
+        
+        if (cameraStream) {
+            const tracks = cameraStream.getTracks();
+            tracks.forEach(track => track.stop());
+            cameraStream = null;
+        }
+        
+        showCameraWarning();
+    }
+
+    // Show camera warning
+    function showCameraWarning() {
+        cameraWarning.style.display = 'block';
+        securityStatus.textContent = "Compromised";
+        securityStatus.className = "security-status security-inactive";
+    }
+
+    // Hide camera warning
+    function hideCameraWarning() {
+        cameraWarning.style.display = 'none';
+        if (isFullScreen) {
+            securityStatus.textContent = "Active";
+            securityStatus.className = "security-status security-active";
+        }
+    }
+
+    // Request fullscreen
+    function requestFullscreen() {
+        const elem = document.documentElement;
+        
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+            elem.webkitRequestFullscreen();
+        } else if (elem.mozRequestFullScreen) {
+            elem.mozRequestFullScreen();
+        } else if (elem.msRequestFullscreen) {
+            elem.msRequestFullscreen();
+        }
+        
+        closeFullscreenWarning();
+    }
+
+    // Handle fullscreen change
+    function handleFullscreenChange() {
+        isFullScreen = !!(document.fullscreenElement || 
+                         document.webkitFullscreenElement || 
+                         document.mozFullScreenElement || 
+                         document.msFullscreenElement);
+        
+        if (!isFullScreen) {
+            showFullscreenWarning();
+            securityStatus.textContent = "Compromised";
+            securityStatus.className = "security-status security-inactive";
+        } else {
+            securityStatus.textContent = "Active";
+            securityStatus.className = "security-status security-active";
+        }
+    }
+
+    // Show fullscreen warning
+    function showFullscreenWarning() {
+        fullscreenWarning.style.display = 'flex';
+    }
+
+    // Close fullscreen warning
+    function closeFullscreenWarning() {
+        fullscreenWarning.style.display = 'none';
+    }
+
+    // Handle visibility change (tab switching)
+    function handleVisibilityChange() {
+        if (document.hidden) {
+            tabSwitchCount++;
+            showTabWarning();
+            
+            // Auto-submit after 3 tab switches
+            if (tabSwitchCount >= 3) {
+                alert('Multiple tab switches detected. Exam will be auto-submitted.');
+                submitExam();
+            }
+        }
+    }
+
+    // Show tab warning
+    function showTabWarning() {
+        tabWarning.style.display = 'flex';
+    }
+
+    // Close tab warning
+    function closeTabWarning() {
+        tabWarning.style.display = 'none';
+    }
+
+    // Handle window blur
+    function handleWindowBlur() {
+        // This handles cases where user switches to another application
+        tabSwitchCount++;
+        showTabWarning();
+    }
+
+    // Prevent context menu
+    function preventContextMenu(e) {
+        e.preventDefault();
+        return false;
+    }
+
+    // Prevent key actions
+    function preventKeyActions(e) {
+        // Prevent F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+        if (e.key === 'F12' || 
+            (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+            (e.ctrlKey && e.shiftKey && e.key === 'J') ||
+            (e.ctrlKey && e.key === 'u')) {
+            e.preventDefault();
+            return false;
+        }
+    }
+
+    // Load a question
+    function loadQuestion(index) {
+        const question = examData[index];
+        currentQuestionIndex = index;
+        
+        // Update UI
+        currentQuestionElement.textContent = index + 1;
+        questionTextElement.textContent = question.question;
+        
+        // Clear options
+        optionsContainer.innerHTML = '';
+        
+        // Add options
+        question.options.forEach((option, i) => {
+            const optionElement = document.createElement('div');
+            optionElement.className = 'option';
+            if (userAnswers[index] === i) {
+                optionElement.classList.add('selected');
+            }
+            
+            optionElement.innerHTML = `
+                <span class="option-label">${String.fromCharCode(65 + i)}</span>
+                <span class="option-text">${option}</span>
+            `;
+            
+            optionElement.addEventListener('click', () => selectOption(i));
+            optionsContainer.appendChild(optionElement);
+        });
+        
+        // Update navigation buttons
+        prevBtn.disabled = index === 0;
+        nextBtn.textContent = index === examData.length - 1 ? 'Finish' : 'Next →';
+        
+        // Update mark for review button
+        updateMarkReviewButton();
+        
+        // Update question list
+        updateQuestionList();
+        
+        // Update progress indicators
+        updateProgressIndicators();
+    }
+
+    // Select an option
+    function selectOption(optionIndex) {
+        userAnswers[currentQuestionIndex] = optionIndex;
+        loadQuestion(currentQuestionIndex); // Reload to update UI
+        updateProgress();
+    }
+
+    // Toggle mark for review
+    function toggleMarkForReview() {
+        markedForReview[currentQuestionIndex] = !markedForReview[currentQuestionIndex];
+        updateMarkReviewButton();
+        updateQuestionList();
+        updateProgressIndicators();
+    }
+
+    // Update mark review button
+    function updateMarkReviewButton() {
+        if (markedForReview[currentQuestionIndex]) {
+            markReviewBtn.textContent = 'Unmark Review';
+            markReviewBtn.style.backgroundColor = '#ffc107';
+            markReviewBtn.style.color = 'white';
+            markReviewBtn.style.borderColor = '#ffc107';
+        } else {
+            markReviewBtn.textContent = 'Mark for Review';
+            markReviewBtn.style.backgroundColor = '';
+            markReviewBtn.style.color = '';
+            markReviewBtn.style.borderColor = '';
+        }
+    }
+
+    // Go to previous question
+    function goToPreviousQuestion() {
+        if (currentQuestionIndex > 0) {
+            loadQuestion(currentQuestionIndex - 1);
+        }
+    }
+
+    // Go to next question
+    function goToNextQuestion() {
+        if (currentQuestionIndex < examData.length - 1) {
+            loadQuestion(currentQuestionIndex + 1);
+        } else {
+            submitExam();
+        }
+    }
+
+    // Update progress
+    function updateProgress() {
+        const answeredCount = userAnswers.filter(answer => answer !== null).length;
+        const progress = (answeredCount / examData.length) * 100;
+        
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${answeredCount}/${examData.length}`;
+    }
+
+    // Render question list
+    function renderQuestionList() {
+        questionList.innerHTML = '';
+        
+        examData.forEach((_, index) => {
+            const questionItem = document.createElement('div');
+            questionItem.className = 'question-item';
+            questionItem.textContent = index + 1;
+            
+            if (index === currentQuestionIndex) {
+                questionItem.classList.add('current');
+            } else if (userAnswers[index] !== null) {
+                questionItem.classList.add('answered');
+            } else if (markedForReview[index]) {
+                questionItem.classList.add('review');
+            }
+            
+            questionItem.addEventListener('click', () => loadQuestion(index));
+            questionList.appendChild(questionItem);
+        });
+    }
+
+    // Update question list
+    function updateQuestionList() {
+        const questionItems = questionList.querySelectorAll('.question-item');
+        
+        questionItems.forEach((item, index) => {
+            item.classList.remove('current', 'answered', 'review');
+            
+            if (index === currentQuestionIndex) {
+                item.classList.add('current');
+            } else if (userAnswers[index] !== null) {
+                item.classList.add('answered');
+            } else if (markedForReview[index]) {
+                item.classList.add('review');
+            }
+        });
+    }
+
+    // Render progress indicators
+    function renderProgressIndicators() {
+        progressIndicators.innerHTML = '';
+        
+        examData.forEach((_, index) => {
+            const indicator = document.createElement('div');
+            indicator.className = 'progress-indicator';
+            
+            if (index === currentQuestionIndex) {
+                indicator.classList.add('current');
+            }
+            
+            if (userAnswers[index] !== null) {
+                indicator.classList.add('answered');
+            } else if (markedForReview[index]) {
+                indicator.classList.add('review');
+            }
+            
+            indicator.addEventListener('click', () => loadQuestion(index));
+            progressIndicators.appendChild(indicator);
+        });
+    }
+
+    // Update progress indicators
+    function updateProgressIndicators() {
+        const indicators = progressIndicators.querySelectorAll('.progress-indicator');
+        
+        indicators.forEach((indicator, index) => {
+            indicator.classList.remove('current', 'answered', 'review');
+            
+            if (index === currentQuestionIndex) {
+                indicator.classList.add('current');
+            }
+            
+            if (userAnswers[index] !== null) {
+                indicator.classList.add('answered');
+            } else if (markedForReview[index]) {
+                indicator.classList.add('review');
+            }
+        });
+    }
+
+    // Start timer
+    function startTimer() {
+        updateTimerDisplay();
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+        }, 1000);
+    }
+
+    // Update timer display
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        // Change color when time is running out
+        if (timeLeft < 300) { // 5 minutes
+            timeElement.style.color = 'var(--danger)';
+        }
+    }
+
+    // Show confirmation before submitting
+    function showConfirmation() {
+        const answeredCount = userAnswers.filter(answer => answer !== null).length;
+        const unansweredCount = examData.length - answeredCount;
+        
+        if (confirm(`You have answered ${answeredCount} out of ${examData.length} questions. ${unansweredCount} questions are unanswered. Are you sure you want to submit?`)) {
+            submitExam();
+        }
+    }
+
+    // Submit exam
+    function submitExam() {
+        clearInterval(timerInterval);
+        
+        // Stop camera stream
+        if (cameraStream) {
+            const tracks = cameraStream.getTracks();
+            tracks.forEach(track => track.stop());
+            cameraStream = null;
+        }
+        
+        // Remove camera preview
+        if (cameraPreview) {
+            cameraPreview.remove();
+            cameraPreview = null;
+        }
+        
+        // Remove security event listeners
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        document.removeEventListener('fullscreenchange', handleFullscreenChange);
+        document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+        document.removeEventListener('mozfullscreenchange', handleFullscreenChange);
+        document.removeEventListener('MSFullscreenChange', handleFullscreenChange);
+        window.removeEventListener('blur', handleWindowBlur);
+        document.removeEventListener('contextmenu', preventContextMenu);
+        document.removeEventListener('keydown', preventKeyActions);
+        
+        // Calculate score
+        finalScore = 0;
+        examData.forEach((question, index) => {
+            if (userAnswers[index] === question.correctAnswer) {
+                finalScore++;
+            }
+        });
+        
+        // Show results
+        showResults(finalScore);
+    }
+
+    // Show results
+    function showResults(score) {
+        // Hide exam container and show result section
+        document.querySelector('.exam-container').style.display = 'none';
+        resultSection.style.display = 'block';
+        
+        // Update score and result text
+        scoreElement.textContent = `${score}/${examData.length}`;
+        
+        if (score >= examData.length * 0.7) {
+            resultTextElement.textContent = "Excellent! You passed with flying colors!";
+            resultTextElement.style.color = "var(--success)";
+        } else if (score >= examData.length * 0.5) {
+            resultTextElement.textContent = "Good job! You passed the exam.";
+            resultTextElement.style.color = "var(--primary)";
+        } else {
+            resultTextElement.textContent = "You need more practice. Try again!";
+            resultTextElement.style.color = "var(--danger)";
+        }
+        
+        // Show review answers
+        showReviewAnswers();
+    }
+
+    // Show review answers
+    function showReviewAnswers() {
+        reviewAnswersElement.innerHTML = '<h3>Review Answers</h3>';
+        
+        examData.forEach((question, index) => {
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            
+            const userAnswerIndex = userAnswers[index];
+            const correctAnswerIndex = question.correctAnswer;
+            
+            let answerStatus = '';
+            if (userAnswerIndex === null) {
+                answerStatus = '<span style="color: var(--gray)">Not answered</span>';
+            } else if (userAnswerIndex === correctAnswerIndex) {
+                answerStatus = '<span class="correct-answer">Correct</span>';
+            } else {
+                answerStatus = '<span class="user-answer">Incorrect</span>';
+            }
+            
+            reviewItem.innerHTML = `
+                <div class="review-question">${index + 1}. ${question.question}</div>
+                <div class="review-answer">
+                    <div>Your answer: ${userAnswerIndex !== null ? question.options[userAnswerIndex] : 'Not answered'}</div>
+                    <div>Correct answer: ${question.options[correctAnswerIndex]}</div>
+                    <div>${answerStatus}</div>
+                </div>
+            `;
+            
+            reviewAnswersElement.appendChild(reviewItem);
+        });
+    }
+
+    // Show name modal for certificate
+    function showNameModal() {
+        nameModal.style.display = 'flex';
+        studentNameInput.focus();
+    }
+
+    // Close name modal
+    function closeNameModal() {
+        nameModal.style.display = 'none';
+        studentNameInput.value = '';
+    }
+
+    // Generate certificate
+    function generateCertificate() {
+        studentName = studentNameInput.value.trim();
+        
+        if (!studentName) {
+            alert('Please enter your name to generate a certificate.');
+            return;
+        }
+        
+        // Update certificate with user data
+        certificateName.textContent = studentName;
+        certificateScore.textContent = `with a score of ${finalScore}/${examData.length}`;
+        
+        // Format current date
+        const currentDate = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        certificateDate.textContent = `Issued on: ${currentDate.toLocaleDateString('en-US', options)}`;
+        
+        // Show certificate and hide results
+        resultSection.style.display = 'none';
+        certificateSection.style.display = 'block';
+        
+        // Close modal
+        closeNameModal();
+    }
+
+    // Download certificate
+    function downloadCertificate() {
+        // In a real implementation, you would use a library like html2canvas to capture the certificate
+        // For this example, we'll just show an alert
+        alert('Certificate download functionality would be implemented here. In a real application, this would generate a PDF or image of the certificate.');
+    }
+
+    // Back to results
+    function backToResults() {
+        certificateSection.style.display = 'none';
+        resultSection.style.display = 'block';
+    }
+
+    // Restart exam
+    function restartExam() {
+        // Reset variables
+        currentQuestionIndex = 0;
+        userAnswers = Array(examData.length).fill(null);
+        markedForReview = Array(examData.length).fill(false);
+        timeLeft = 30 * 60;
+        finalScore = 0;
+        studentName = "";
+        tabSwitchCount = 0;
+        isFullScreen = false;
+        
+        // Stop camera if running
+        if (cameraStream) {
+            const tracks = cameraStream.getTracks();
+            tracks.forEach(track => track.stop());
+            cameraStream = null;
+        }
+        
+        // Remove camera preview
+        if (cameraPreview) {
+            cameraPreview.remove();
+            cameraPreview = null;
+        }
+        
+        // Reset UI
+        document.querySelector('.exam-container').style.display = 'grid';
+        resultSection.style.display = 'none';
+        certificateSection.style.display = 'none';
+        cameraWarning.style.display = 'none';
+        fullscreenWarning.style.display = 'none';
+        tabWarning.style.display = 'none';
+        
+        // Reinitialize exam
+        initExam();
+    }
+
+    // Initialize the exam when the page loads
+    window.addEventListener('DOMContentLoaded', initExam);
+</script>
+</body>
+</html>
